@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252447">
+  <title>A letter for you</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="letter.css">
+  <script src="sky.js" defer></script>
+  <script src="letter.js" defer></script>
+</head>
+<body class="letter-page">
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="letter-stage" aria-labelledby="letter-title">
+    <h1 id="letter-title">A letter for you</h1>
+
+    <button type="button" class="envelope" data-letter-toggle aria-label="Open letter" aria-haspopup="dialog" aria-controls="love-letter">
+      <span class="envelope-back" aria-hidden="true"></span>
+      <span class="envelope-paper" aria-hidden="true"></span>
+      <span class="envelope-front" aria-hidden="true"></span>
+      <span class="envelope-flap" aria-hidden="true"></span>
+      <span class="envelope-seal" aria-hidden="true">♥</span>
+    </button>
+
+    <button type="button" class="letter-toggle" data-letter-toggle aria-haspopup="dialog" aria-controls="love-letter">click on letter</button>
+
+    <dialog class="letter-dialog" id="love-letter" aria-label="Letter for Jannah">
+      <div class="letter-sheet">
+        <p>Dear Jannah,</p>
+
+        <p>Happy New Year! May 2027 bring you endless happiness, peace, and beautiful moments. You're someone I truly admire and respect. Keep smiling and stay wonderful. ❤️</p>
+
+        <p>With warm wishes,<br><strong>From Raj</strong></p>
+      </div>
+
+      <form class="letter-close" method="dialog">
+        <button type="submit" aria-label="Close letter" autofocus>×</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

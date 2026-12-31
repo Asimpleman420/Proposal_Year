@@ -1,0 +1,170 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #edf3ff;
+  background: #272170;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 1.5rem 1rem 1rem;
+  background:
+    radial-gradient(ellipse at 92% 96%, #a38be187 0%, transparent 53%),
+    radial-gradient(ellipse at 7% 103%, #a78dec 0%, transparent 51%),
+    radial-gradient(ellipse at 36% 77%, #806bf3c2 0%, transparent 49%),
+    radial-gradient(ellipse at 6% 13%, #71427c67 0%, transparent 33%),
+    radial-gradient(ellipse at 81% -17%, #75634f6e 0%, transparent 35%),
+    linear-gradient(180deg, #171720 0%, #252249 31%, #4134a4 56%, #7761d2 83%, #8d76d6 100%);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #f3eaff;
+  box-shadow: 0 0 0.25rem #c9c9ffb3;
+}
+
+.card {
+  width: min(100%, 21rem);
+  padding: 4.35rem 1.45rem 0.85rem;
+  text-align: center;
+  border: 1px solid #c0c8ff30;
+  border-radius: 50% 50% 1.85rem 1.85rem / 31% 31% 1.85rem 1.85rem;
+  background: linear-gradient(180deg, #2b2e81de 0%, #535cbbbf 43%, #a799f1c9 100%);
+  box-shadow: 0 0.8rem 1.6rem #2315553d, inset 0 0 1.15rem #d5cfff13;
+}
+
+h1 {
+  margin: 0 0 0.9rem;
+  font: 700 clamp(1.9rem, 7vw, 2.35rem) / 1.06 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.035em;
+  color: #d6f3ff;
+  text-shadow: 0 0 0.6rem #a1e6ff55;
+}
+
+.lock label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: #e1efff;
+}
+
+.date {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid #a4b1f09e;
+  border-radius: 0.7rem;
+  background: #29296d70;
+  box-shadow: inset 0 1px 3px #23245730;
+  color: #f9f4ff;
+  text-align: center;
+  font: 600 1rem / 1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  caret-color: #e6f6ff;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.4rem);
+  justify-content: center;
+  gap: 0.34rem 0.42rem;
+  margin: 0.55rem 0 0.65rem;
+}
+
+button, .action-link {
+  border: 1px solid #f0efff1f;
+  background: #c5cbff4d;
+  color: #fffaff;
+  font: 650 0.9rem / 1 system-ui, sans-serif;
+  text-shadow: 0 1px 2px #40378080;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.keypad button {
+  min-height: 2.8rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.keypad [data-key="clear"] {
+  font-size: 0.75rem;
+}
+
+.keypad [data-key="backspace"] {
+  font-family: 'Segoe UI Symbol', system-ui, sans-serif;
+  font-size: 1.05rem;
+}
+
+.unlock {
+  min-height: 2.35rem;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  background: #d8d1ff45;
+  font-size: 0.82rem;
+}
+
+@media (hover: hover) {
+  button:hover, .action-link:hover {
+    background: #dfddff65;
+  }
+}
+
+button:active, .action-link:active {
+  transform: scale(0.95);
+}
+
+button:focus-visible, .action-link:focus-visible, .date:focus-visible {
+  outline: 2px solid #eaf7ff;
+  outline-offset: 3px;
+}
+
+.message {
+  min-height: 1.2rem;
+  margin: 0.5rem 0 0;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+@media (max-height: 39rem) {
+  .card {
+    padding-top: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .action-link {
+    transition: none;
+  }
+}

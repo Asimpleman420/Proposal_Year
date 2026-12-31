@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252447">
+  <title>A garden for our 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="garden.css">
+  <script src="sky.js" defer></script>
+  <script src="garden.js" defer></script>
+</head>
+<body class="garden">
+  <div class="stars" aria-hidden="true"></div>
+
+  <main aria-labelledby="garden-title">
+    <button class="plant-surface" type="button" aria-label="Plant one more flower"></button>
+    <div class="flower-bed" aria-hidden="true"></div>
+
+    <div class="garden-content">
+      <p class="dedication">For Jannah</p>
+      <h1 id="garden-title">A garden for our 2027</h1>
+      <p class="garden-hint">
+        <span class="hint-sparkle" aria-hidden="true">✦</span>
+        <span>Tap anywhere in the night to <strong>plant one more flower.</strong></span>
+      </p>
+      <a class="action-link letter-button" href="letter.html">see your letter</a>
+    </div>
+
+    <p class="plant-message" role="status"></p>
+  </main>
+
+  <template id="flower-template">
+    <div class="flower">
+      <div class="sprout">
+        <div class="flower-shape">
+          <span class="stem"></span>
+          <span class="blossom">
+            <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+            <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+            <span class="flower-center"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

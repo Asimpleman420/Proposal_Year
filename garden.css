@@ -1,0 +1,229 @@
+body.garden {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 92% 97%, #a16be089, transparent 53%),
+    radial-gradient(ellipse at 9% 103%, #a17ee7a6, transparent 58%),
+    radial-gradient(ellipse at 44% 109%, #7458f1, transparent 67%),
+    radial-gradient(ellipse at 5% 12%, #79466b68, transparent 38%),
+    radial-gradient(ellipse at 96% 8%, #2f2b5f6b, transparent 46%),
+    linear-gradient(180deg, #181725 0%, #252256 35%, #3b2d8f 65%, #7955c5 100%);
+}
+
+.garden main {
+  min-height: inherit;
+}
+
+.garden-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 55rem);
+  margin-inline: auto;
+  padding: clamp(1.3rem, 10.5svh, 6.2rem) 1rem 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dedication {
+  margin: 0 0 clamp(0.65rem, 2.2svh, 1.3rem);
+  font: italic 1.13rem / 1.2 'Segoe Script', 'Apple Chancery', cursive;
+  color: #f9e6f4;
+  text-shadow: 0 0 0.65rem #f0a7df80;
+}
+
+.garden h1 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.8rem, 6.5vw, 4rem);
+  text-wrap: balance;
+}
+
+.garden-hint {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.95rem auto 0;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid #e7caff8c;
+  border-radius: 0.8rem;
+  background: #292252e8;
+  box-shadow: 0 0 1.25rem #b892f057;
+  color: #fff7ff;
+  font-size: clamp(0.95rem, 2.75vw, 1.06rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hint-sparkle, .garden-hint strong {
+  color: #ffd0ee;
+}
+
+.garden-hint strong {
+  display: inline-block;
+}
+
+.hint-sparkle {
+  text-shadow: 0 0 0.55rem #ed99df;
+}
+
+.letter-button {
+  min-height: 2.75rem;
+  margin-top: 1.05rem;
+  padding: 0.55rem 1.45rem;
+  border-radius: 999px;
+  background: #a7a5ff4f;
+  box-shadow: 0 0.25rem 0.9rem #16104834, inset 0 1px #e3ddff20;
+  pointer-events: auto;
+}
+
+.garden .plant-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+}
+
+.plant-surface:focus-visible {
+  outline-offset: -0.4rem;
+}
+
+.plant-message {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.flower-bed {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  bottom: -0.7rem;
+  left: var(--x);
+  z-index: var(--depth);
+  width: var(--head-size);
+  height: clamp(1.4rem, var(--height), 19rem);
+  opacity: var(--opacity);
+  transform: translateX(-50%);
+}
+
+.sprout, .flower-shape {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.sprout {
+  animation: sprout 1.2s cubic-bezier(0.2, 0.68, 0.29, 1) var(--delay) both;
+}
+
+.flower-shape {
+  animation: sway var(--sway-time) ease-in-out var(--sway-delay) infinite alternate;
+}
+
+.stem {
+  position: absolute;
+  inset: 0 18% 0 49%;
+  border-left: 2px solid #8fc5b8bc;
+  border-radius: 48% 0 0 0 / 21% 0 0 0;
+  filter: drop-shadow(0 0 3px #98ccc45c);
+}
+
+.stem::before, .stem::after {
+  position: absolute;
+  left: -1px;
+  width: 85%;
+  height: clamp(4px, 0.75vw, 9px);
+  border-radius: 0 100%;
+  background: linear-gradient(35deg, #a1d2bd85, #527a9a73);
+  content: '';
+}
+
+.stem::before {
+  bottom: 26%;
+  transform: translateX(-90%) rotate(19deg);
+}
+
+.stem::after {
+  bottom: 42%;
+  transform: scaleX(-1) rotate(23deg);
+}
+
+.blossom {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 5px var(--glow));
+  animation: blossom 0.65s ease-out calc(var(--delay) + 0.23s) both;
+}
+
+.petal, .flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.petal {
+  width: 44%;
+  height: 60%;
+  border-radius: 53% 48% 47% 44%;
+  background: linear-gradient(165deg, var(--tip) 10%, var(--petal) 52%, var(--center) 100%);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-32%);
+}
+
+.petal:nth-child(1) { --angle: 0deg; }
+.petal:nth-child(2) { --angle: 60deg; }
+.petal:nth-child(3) { --angle: 120deg; }
+.petal:nth-child(4) { --angle: 180deg; }
+.petal:nth-child(5) { --angle: 240deg; }
+.petal:nth-child(6) { --angle: 300deg; }
+
+.flower-center {
+  width: 19%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 43% 40%, var(--tip) 8%, var(--center) 60%);
+  box-shadow: 0 0 0.3rem var(--glow);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes sprout {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes blossom {
+  from { transform: translate(-50%, -53%) scale(0.08) rotate(-14deg); }
+  to { transform: translate(-50%, -53%) scale(1) rotate(var(--turn)); }
+}
+
+@keyframes sway {
+  from { transform: rotate(var(--sway-left)); }
+  to { transform: rotate(var(--sway-right)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout, .flower-shape, .blossom {
+    animation: none;
+  }
+
+  .blossom {
+    transform: translate(-50%, -53%) rotate(var(--turn));
+  }
+}
